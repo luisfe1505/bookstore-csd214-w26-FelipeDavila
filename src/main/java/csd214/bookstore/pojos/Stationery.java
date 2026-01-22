@@ -26,7 +26,7 @@ public abstract class Stationery extends Product {
 
     @Override
     public void initialize(){
-
+        super.initialize();
         System.out.println("Enter Brand: ");
         this.brand = getInput("Generic");
     }
@@ -34,10 +34,10 @@ public abstract class Stationery extends Product {
     public void edit(){
 
 
-        System.out.println("Edit Author[" + this.brand + "]");
+        System.out.println("Edit Brand[" + this.brand + "]");
         this.brand = getInput(this.brand);
     }
-    @Override
+
 
 }
 

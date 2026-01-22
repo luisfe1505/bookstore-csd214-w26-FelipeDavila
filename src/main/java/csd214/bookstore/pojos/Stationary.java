@@ -24,4 +24,4 @@ public abstract class Stationary extends Product {
         return Objects.hash(super.hashCode(), getBrand());
     }
 }
-}
+
