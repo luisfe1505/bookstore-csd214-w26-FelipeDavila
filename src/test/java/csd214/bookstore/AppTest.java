@@ -1,6 +1,7 @@
 package csd214.bookstore;
 
 import csd214.bookstore.pojos.Book;
+import csd214.bookstore.pojos.Pen;
 import csd214.bookstore.pojos.SaleableItem;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -18,11 +19,11 @@ class AppTest {
 
     @Test
     void testAppFlow_AddAndEditBook() {
-        // 1. Build the Clean Script
+
         StringBuilder script = new StringBuilder();
 
-        // --- ADD BOOK ---
-        script.append("1\n");             // Main Menu: Add Items
+
+        script.append("1\n");
         script.append("1\n");             // Add Menu: Add Book
         script.append("Dune\n");          // Title
         script.append("Frank Herbert\n"); // Author
@@ -57,5 +58,34 @@ class AppTest {
 
         assertNotNull(result);
         assertEquals("Dune Messiah", ((Book)result).getTitle());
+    }
+
+    @Test
+    void testAppFlow_AddPen() {
+        StringBuilder script = new StringBuilder();
+        script.append("1\n");
+        script.append("5\n");
+        script.append("G2 Gel\n");
+        script.append("2.50\n");
+        script.append("50\n");
+        script.append("Pilot\n");
+        script.append("Blue\n");
+        script.append("99\n");
+        script.append("99\n");
+
+        System.setIn(new ByteArrayInputStream(script.toString().getBytes()));
+
+        App app = new App() {
+            @Override
+            public void populate() { }
+        };
+
+        app.run();
+
+        Pen expected = new Pen("G2 Gel", 2.50, 50, "Pilot", "Blue");
+
+        SaleableItem result = app.findItem(expected);
+
+        assertNotNull(result);
     }
 }
